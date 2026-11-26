@@ -300,6 +300,31 @@ a:hover {
   text-decoration: line-through;
 }
 
+.impersonation-alert-verify {
+  margin-top: 0.55rem !important;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(230, 57, 86, 0.28);
+}
+
+.impersonation-alert-verify i {
+  margin-right: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--color-jp-red);
+}
+
+.impersonation-alert-verify a {
+  font-weight: 600;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(230, 57, 86, 0.7);
+  transition: color var(--transition);
+}
+
+.impersonation-alert-verify a:hover {
+  color: #ffc8d1;
+}
+
 .impersonation-alert-jp {
   margin-top: 0.4rem !important;
   font-family: var(--font-jp);
@@ -324,9 +349,24 @@ a:hover {
     line-height: 1.55;
   }
 
-  /* The banner wraps to several lines here, so drop the centred hero text clear of it */
-  .hero .table-cell {
-    padding-top: 180px;
+  /*
+   * The banner wraps to many lines on narrow screens. Take it out of the overlay and
+   * let the hero grow around it instead, so it can never cover the hero content.
+   */
+  .impersonation-alert {
+    position: static;
+    padding-top: 74px;
+  }
+
+  .hero {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .hero .hero-content {
+    position: relative;
+    height: auto;
+    padding: 2.5rem 0 4rem;
   }
 }
 
